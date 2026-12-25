@@ -1,13 +1,20 @@
 import QtQuick
+import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 
-Row {
+Rectangle {
   id: root
-  property var theme: ({ primary: "#89b4fa", onPrimary: "#1e1e2e", onSurface: "#cdd6f4", error: "#f38ba8" })
-  // Храним данные о тегах первого монитора: index -> {is_active, is_urgent, client_count}
+  property var theme: ({ primary: "#89b4fa", onPrimary: "#000000", onSurface: "#f5f5f7", error: "#ff453a" })
   property var tags: ({})
-  spacing: 6
+  Layout.alignment: Qt.AlignVCenter
+  height: 26
+  radius: 9
+  color: "#1c1c1e"
+  border.width: 1
+  border.color: "#2c2c2e"
+
+  implicitWidth: wsRow.implicitWidth + 8
 
   Process {
     command: ["mmsg", "watch", "all-tags"]
@@ -17,89 +24,62 @@ Row {
         try {
           const parsed = JSON.parse(data)
           if (!parsed.all_tags || parsed.all_tags.length === 0) return
-            const monitorTags = parsed.all_tags[0].tags
-            const map = {}
-            for (const t of monitorTags) {
-              map[t.index] = {
-                is_active: t.is_active,
-                is_urgent: t.is_urgent,
-                client_count: t.client_count
-              }
+          const monitorTags = parsed.all_tags[0].tags
+          const map = {}
+          for (const t of monitorTags) {
+            map[t.index] = {
+              is_active: t.is_active,
+              is_urgent: t.is_urgent,
+              client_count: t.client_count
             }
-            // Присваиваем новый объект — привязки обновятся, а Repeater не пересоздаст элементы,
-            // потому что модель = 9 (фиксированное число)
-            root.tags = map
+          }
+          root.tags = map
         } catch (e) {}
       }
     }
   }
 
-  Repeater {
-    // Модель фиксированная — элементы не пересоздаются
-    model: 9
-    delegate: Rectangle {
-      id: tagItem
+  Row {
+    id: wsRow
+    anchors.centerIn: parent
+    spacing: 2
 
-      // Достаём состояние текущего тега из root.tags
-      property var info: root.tags[index + 1] || ({ is_active: false, is_urgent: false, client_count: 0 })
-      property bool isActive: info.is_active
-      property bool isUrgent: info.is_urgent
-      property int clientCount: info.client_count
+    Repeater {
+      model: 9
+      delegate: Item {
+        id: tagItem
+        property var info: root.tags[index + 1] || ({ is_active: false, is_urgent: false, client_count: 0 })
+        property bool isActive: info.is_active
+        property bool isUrgent: info.is_urgent
+        property int clientCount: info.client_count
 
-      width: isActive ? 32 : 24
-      height: 24
-      radius: isActive ? 12 : 4
-      color: isActive
-      ? (isUrgent ? root.theme.error : root.theme.primary)
-      : "transparent"
-      border.color: isUrgent ? root.theme.error : "transparent"
-      border.width: isUrgent ? 1 : 0
+        width: 20
+        height: 20
 
-      Behavior on color {
-        ColorAnimation { duration: 200; easing.type: Easing.OutCubic }
-      }
-      Behavior on width {
-        NumberAnimation { duration: 200; easing.type: Easing.OutExpo }
-      }
-      Behavior on radius {
-        NumberAnimation { duration: 200; easing.type: Easing.OutExpo }
-      }
-
-      scale: hovered ? 1.1 : 1.0
-      Behavior on scale {
-        NumberAnimation { duration: 100; easing.type: Easing.OutQuad }
-      }
-
-      HoverHandler { id: hovered }
-
-      Text {
-        anchors.centerIn: parent
-        text: index + 1
-        color: isActive ? root.theme.onPrimary : root.theme.onSurface
-        font.bold: isActive
-        Behavior on color {
-          ColorAnimation { duration: 200 }
+        Rectangle {
+          anchors.fill: parent
+          radius: 6
+          color: tagItem.isActive ? root.theme.primary : (hovered.hovered ? "#2c2c2e" : "transparent")
+          border.width: tagItem.isUrgent && !tagItem.isActive ? 1 : 0
+          border.color: root.theme.error
+          Behavior on color { ColorAnimation { duration: 150 } }
         }
-      }
 
-      Rectangle {
-        width: 4
-        height: 4
-        radius: 2
-        color: isActive ? root.theme.onPrimary : root.theme.onSurface
-        anchors.bottom: parent.bottom
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottomMargin: 2
-
-        opacity: clientCount > 0 ? 1 : 0
-        Behavior on opacity {
-          NumberAnimation { duration: 150 }
+        Text {
+          anchors.centerIn: parent
+          text: index + 1
+          color: tagItem.isActive ? root.theme.onPrimary : (tagItem.clientCount > 0 ? "#f5f5f7" : "#636366")
+          font.family: "Inter"
+          font.pixelSize: 10
+          font.weight: tagItem.isActive ? Font.Bold : Font.Medium
         }
-      }
 
-      MouseArea {
-        anchors.fill: parent
-        onClicked: Quickshell.execDetached(["mmsg", "dispatch", "view," + (index + 1) + ",0"])
+        HoverHandler { id: hovered }
+
+        MouseArea {
+          anchors.fill: parent
+          onClicked: Quickshell.execDetached(["mmsg", "dispatch", "view," + (index + 1) + ",0"])
+        }
       }
     }
   }

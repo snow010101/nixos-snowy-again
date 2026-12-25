@@ -4,10 +4,14 @@ import Quickshell.Io
 
 Text {
   id: root
-  property var theme: ({ onSurface: "#cdd6f4" })
+  property var theme: ({ onSurface: "#f5f5f7" })
   text: ""
-  color: root.theme.onSurface
+  color: "#f5f5f7"
   elide: Text.ElideRight
+  font.family: "Inter"
+  font.pixelSize: 12
+  font.weight: Font.DemiBold
+  verticalAlignment: Text.AlignVCenter
 
   Process {
     command: ["mmsg", "watch", "focusing-client"]

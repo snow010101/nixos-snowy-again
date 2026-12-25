@@ -2,13 +2,18 @@ import QtQuick
 
 Row {
   id: root
-  property var theme: ({ primary: "#f9e2af", onSurface: "#cdd6f4" })
-  spacing: 8
+  property var theme: ({})
+  spacing: 6
 
   Text {
     id: clock
+    anchors.verticalCenter: parent.verticalCenter
     text: Qt.formatDateTime(new Date(), "HH:mm")
-    color: root.theme.primary
+    color: "#f5f5f7"
+    font.family: "Inter"
+    font.pixelSize: 12
+    font.weight: Font.DemiBold
+
     Timer {
       interval: 1000; running: true; repeat: true
       onTriggered: clock.text = Qt.formatDateTime(new Date(), "HH:mm")
@@ -17,11 +22,16 @@ Row {
 
   Text {
     id: date
-    text: Qt.formatDateTime(new Date(), "dd.MM.yyyy")
-    color: root.theme.onSurface
+    anchors.verticalCenter: parent.verticalCenter
+    text: Qt.formatDateTime(new Date(), "dd MMM").toLowerCase()
+    color: "#8e8e93"
+    font.family: "Inter"
+    font.pixelSize: 11
+    font.weight: Font.Medium
+
     Timer {
       interval: 60000; running: true; repeat: true
-      onTriggered: date.text = Qt.formatDateTime(new Date(), "dd.MM.yyyy")
+      onTriggered: date.text = Qt.formatDateTime(new Date(), "dd MMM").toLowerCase()
     }
   }
 }

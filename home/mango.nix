@@ -3,19 +3,20 @@
 {
   wayland.windowManager.mango = {
     enable = true;
+    systemd.enable = true;
 
-    # Автозапуск в модуле Home Manager рекомендуется делать так:
     autostart_sh = ''
       quickshell &
       kitty &
-      awww-daemon
+      awww-daemon &
     '';
 
     settings = {
+      monitor_rule = "name:DP-1,width:1920,height:1080,refresh:165,x:0,y:0,scale:1";
       animations = 1;
       xkb_rules_layout = "us,ru";
-      xkb_rules_options = "grp:alt_shift_toggle";
-      source = "~/.config/mango/colors.conf";
+      xkb_rules_options = "grp:win_space_toggle";
+      source_optional = "~/.config/mango/colors.conf";
       bind = [
         # ── Основные и приложения ──
         "SUPER,r,reload_config"
@@ -23,16 +24,21 @@
         "SUPER,Return,spawn,kitty"
         "SUPER,space,spawn,fuzzel"
         "SUPER,b,spawn,helium-browser"
+        "SUPER,Tab,toggleworkspaceoverview,all"
         "SUPER,e,spawn,kitty -e yazi"
         "SUPER,q,killclient"
         "SUPER+SHIFT,e,quit"
-	"Alt,space,spawn,rofi -show drun"
+        "Alt,space,spawn,rofi -show drun"
+        "CTRL+SUPER,t,spawn,$HOME/.config/mango/scripts/wallpaper-selector.sh"
+
+        # ── Dynamic Island на зажатый SUPER ──
+
         # ── Навигация по окнам ──
         "SUPER,Left,focusdir,left"
         "SUPER,Right,focusdir,right"
         "SUPER,Up,focusdir,up"
         "SUPER,Down,focusdir,down"
-        "SUPER,Tab,focusstack,next"
+        "SUPER+SHIFT,Tab,focusstack,next"
 
         # ── Перемещение окон ──
         "SUPER+SHIFT,Left,exchange_client,left"
@@ -93,6 +99,33 @@
         "SUPER+SHIFT,p,spawn,wlogout -p layer-shell"
         "SUPER+ALT,l,spawn,$HOME/.config/mango/scripts/suspend.sh"
       ];
+    };
+  };
+
+  xdg.configFile = {
+    "mango/scripts/island-expand.sh" = {
+      source = ./scripts/island-expand.sh;
+      executable = true;
+    };
+    "mango/scripts/island-collapse.sh" = {
+      source = ./scripts/island-collapse.sh;
+      executable = true;
+    };
+    "mango/scripts/wallpaper-selector.sh" = {
+      source = ./scripts/wallpaper-selector.sh;
+      executable = true;
+    };
+    "mango/scripts/screenshot-full.sh" = {
+      source = ./scripts/screenshot-full.sh;
+      executable = true;
+    };
+    "mango/scripts/screenshot-area.sh" = {
+      source = ./scripts/screenshot-area.sh;
+      executable = true;
+    };
+    "mango/scripts/suspend.sh" = {
+      source = ./scripts/suspend.sh;
+      executable = true;
     };
   };
 }

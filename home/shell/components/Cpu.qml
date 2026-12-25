@@ -1,18 +1,35 @@
 import QtQuick
 import Quickshell.Io
 
-Text {
+Row {
   id: root
-  property var theme: ({ error: "#f38ba8" })
-  text: "CPU --%"
-  color: root.theme.error || "#f38ba8"
+  property var theme: ({})
+  spacing: 3
+
+  Text {
+    anchors.verticalCenter: parent.verticalCenter
+    text: "󰻠"
+    color: "#8e8e93"
+    font.family: "JetBrainsMono Nerd Font"
+    font.pixelSize: 12
+  }
+
+  Text {
+    id: valText
+    anchors.verticalCenter: parent.verticalCenter
+    text: "--%"
+    color: "#d1d1d6"
+    font.family: "Inter"
+    font.pixelSize: 11
+    font.weight: Font.Medium
+  }
 
   Process {
     id: cpuProc
     command: ["sh", "-c", "top -bn1 | grep 'Cpu(s)' | awk '{print $2}' | cut -d'%' -f1"]
     running: true
     stdout: StdioCollector {
-      onStreamFinished: root.text = "CPU " + this.text.trim() + "%"
+      onStreamFinished: valText.text = this.text.trim() + "%"
     }
   }
 
