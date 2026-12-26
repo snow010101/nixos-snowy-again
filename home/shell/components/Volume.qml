@@ -21,12 +21,12 @@ Item {
       text: root.muted ? "󰝟" : "󰕾"
       color: "#8e8e93"
       font.family: "JetBrainsMono Nerd Font"
-      font.pixelSize: 12
+      font.pixelSize: 16
     }
 
     Text {
       anchors.verticalCenter: parent.verticalCenter
-      text: root.muted ? "mute" : root.volume + "%"
+      text: root.muted ? "mute" : root.volume + " %"
       color: root.muted ? "#636366" : "#d1d1d6"
       font.family: "Inter"
       font.pixelSize: 11

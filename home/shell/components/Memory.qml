@@ -11,13 +11,13 @@ Row {
     text: "󰍛"
     color: "#8e8e93"
     font.family: "JetBrainsMono Nerd Font"
-    font.pixelSize: 12
+    font.pixelSize: 16
   }
 
   Text {
     id: valText
     anchors.verticalCenter: parent.verticalCenter
-    text: "--%"
+    text: " --%"
     color: "#d1d1d6"
     font.family: "Inter"
     font.pixelSize: 11

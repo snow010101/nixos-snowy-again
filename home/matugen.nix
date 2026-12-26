@@ -47,7 +47,7 @@
           blue:                        {{colors.secondary.default.hex}};
           lightfg:                     {{colors.primary.default.hex}};
           lightbg:                     {{colors.surface_variant.default.hex}};
-          background:                  {{colors.background.default.hex}};
+          background:                  #000000;
           foreground:                  {{colors.on_background.default.hex}};
 
           /* === Контрастные цвета для выделения === */

@@ -5,7 +5,7 @@
     enable = true;
     package = pkgs.rofi;
     modes = [ "drun" "run" "window" "ssh" ];
-    font = "JetBrains Mono 12";
+    font = "Inter 12";
     terminal = "${pkgs.kitty}/bin/kitty";
     extraConfig = {
       show-icons = true;
@@ -26,16 +26,21 @@
         spacing: 5px;
         border: 0;
     }
+    element {
+        padding:       8px 12px;
+        spacing:       12px;
+        border-radius: 10px;
+    }
     element normal.normal {
-        background-color: var(normal-background);
+        background-color: transparent;
         text-color:       var(normal-foreground);
     }
     element normal.urgent {
-        background-color: var(urgent-background);
+        background-color: transparent;
         text-color:       var(urgent-foreground);
     }
     element normal.active {
-        background-color: var(active-background);
+        background-color: transparent;
         text-color:       var(active-foreground);
     }
     element selected.normal {
@@ -51,15 +56,15 @@
         text-color:       var(selected-active-foreground);
     }
     element alternate.normal {
-        background-color: var(normal-background);
+        background-color: transparent;
         text-color:       var(normal-foreground);
     }
     element alternate.urgent {
-        background-color: var(alternate-urgent-background);
+        background-color: transparent;
         text-color:       var(alternate-urgent-foreground);
     }
     element alternate.active {
-        background-color: var(alternate-active-background);
+        background-color: transparent;
         text-color:       var(alternate-active-foreground);
     }
     element-text {
@@ -70,18 +75,22 @@
     }
     element-icon {
         background-color: transparent;
-        size:             1.0000em;
+        size:             1.35em;
         cursor:           inherit;
         text-color:       inherit;
     }
     window {
-        padding:          5;
-        background-color: var(background);
-        border:           0;
+        padding:          12px;
+        background-color: #000000;
+        border:           1px solid;
+        border-radius:    22px;
+        border-color:     #000000;
     }
     mainbox {
-        padding: 0;
-        border:  0;
+        background-color: transparent;
+        padding:          0;
+        spacing:          8px;
+        border:           0;
     }
     message {
         padding:      1px;
@@ -92,21 +101,24 @@
         text-color: var(foreground);
     }
     listview {
-        padding:      2px 0px 0px;
-        scrollbar:    false;
-        border-color: var(separatorcolor);
-        spacing:      2px;
-        fixed-height: 0;
-        border:       2px dash 0px 0px;
+        background-color: transparent;
+        padding:          4px 0px 0px;
+        scrollbar:        false;
+        spacing:          4px;
+        lines:            8;
+        fixed-height:     false;
+        border:           0px;
     }
     sidebar {
         border-color: var(separatorcolor);
         border:       2px dash 0px 0px;
     }
     button {
-        cursor:     pointer;
-        spacing:    0;
-        text-color: var(normal-foreground);
+        cursor:        pointer;
+        spacing:       0;
+        padding:       4px 8px;
+        border-radius: 10px;
+        text-color:    var(normal-foreground);
     }
     button selected {
         background-color: var(selected-normal-background);
@@ -126,10 +138,12 @@
         text-color: Gray;
     }
     inputbar {
-        padding:    1px;
-        spacing:    0px;
-        text-color: var(normal-foreground);
-        children:   [ "prompt","textbox-prompt-colon","entry","overlay","num-filtered-rows","textbox-num-sep","num-rows","case-indicator" ];
+        padding:          10px 14px;
+        spacing:          10px;
+        border-radius:    12px;
+        background-color: #ffffff0f;
+        text-color:       #f5f5f7;
+        children:         [ "prompt", "entry" ];
     }
     overlay {
         padding:          0px 0.2000em;
@@ -143,6 +157,7 @@
         text-color: var(normal-foreground);
     }
     entry {
+        background-color:  transparent;
         text-color:        var(normal-foreground);
         cursor:            text;
         spacing:           0;
@@ -150,8 +165,8 @@
         placeholder:       "Найдётся всё!";
     }
     prompt {
-        spacing:    0;
-        text-color: var(normal-foreground);
+        background-color: transparent;
+        text-color:       #8e8e93;
     }
     textbox-prompt-colon {
         margin:     0px 0.3000em 0.0000em 0.0000em;

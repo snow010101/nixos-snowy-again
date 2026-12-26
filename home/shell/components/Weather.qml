@@ -8,10 +8,10 @@ Row {
 
   Text {
     anchors.verticalCenter: parent.verticalCenter
-    text: "󰖐"
+    text: " 󰖐"
     color: "#8e8e93"
     font.family: "JetBrainsMono Nerd Font"
-    font.pixelSize: 12
+    font.pixelSize: 16
   }
 
   Text {
