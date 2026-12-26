@@ -101,7 +101,7 @@
 
         # ── Система ──
         "SUPER+SHIFT,l,spawn,swaylock"
-        "SUPER+SHIFT,p,spawn,$HOME/.config/mango/scripts/powermenu,sh"
+        "SUPER+SHIFT,p,spawn,$HOME/.config/mango/scripts/powermenu.sh"
         "SUPER+ALT,l,spawn,$HOME/.config/mango/scripts/suspend.sh"
       ];
     };
@@ -130,6 +130,10 @@
     };
     "mango/scripts/suspend.sh" = {
       source = ./scripts/suspend.sh;
+      executable = true;
+    };
+    "mango/scripts/powermenu.sh" = {
+      source = ./scripts/powermenu.sh;
       executable = true;
     };
   };
