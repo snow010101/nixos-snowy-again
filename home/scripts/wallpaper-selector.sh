@@ -17,10 +17,10 @@ CHOICE=$(echo -en "$MENU_ITEMS" | $ROFI_CMD -dmenu \
   -p "Сменить обои" \
   -theme-str '
         window { width: 850px; }
-        listview { columns: 5; lines: 2; fixed-columns: true; spacing: 12px; padding: 12px; }
+        listview { columns: 5; lines: 2; fixed-columns: true; spacing: 12px; padding: 12px; fixed-height: true;}
         element { orientation: vertical; spacing: 4px; padding: 8px 6px; }
         element-icon { size: 110px; squared: true; horizontal-align: 0.5; }
-        element-text { horizontal-align: 0.5; vertical-align: 0.5; font: "JetBrains Mono 12"; }
+        element-text { horizontal-align: 0.5; vertical-align: 0.5; font: "Inter 12"; }
     ')
 
 [ -z "$CHOICE" ] && exit 0

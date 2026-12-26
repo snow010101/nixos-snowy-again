@@ -15,7 +15,7 @@ choice=$(printf '\U000f033e\n\U000f05fd\n\U000f04b2\n\U000f0453\n\U000f0425\n' \
     listview {
         columns: 5;
         lines: 1;
-        fixed-height: false;
+        fixed-height: true;
         scrollbar: false;
         padding: 0;
         margin: 0;
