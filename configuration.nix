@@ -50,7 +50,7 @@
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";
-    variant = "";
+    variant = "ru";
   };
   #services.displayManager.cosmic-greeter.enable = true;
   #services.desktopManager.cosmic.enable = true;
