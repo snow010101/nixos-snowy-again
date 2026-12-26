@@ -14,6 +14,7 @@
     settings = {
       monitor_rule = "name:DP-1,width:1920,height:1080,refresh:165,x:0,y:0,scale:1";
       animations = 1;
+      layer_animations = 1;
       xkb_rules_layout = "us,ru";
       xkb_rules_options = "grp:win_space_toggle";
       source_optional = "~/.config/mango/colors.conf";

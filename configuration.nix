@@ -8,6 +8,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./home/nonono.nix
     ];
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   # Use the systemd-boot EFI boot loader.
@@ -51,8 +52,51 @@
     layout = "us";
     variant = "";
   };
-  services.displayManager.cosmic-greeter.enable = true;
-  services.desktopManager.cosmic.enable = true;
+  #services.displayManager.cosmic-greeter.enable = true;
+  #services.desktopManager.cosmic.enable = true;
+  boot.plymouth = {
+    enable = true;
+    theme = "bgrt";   # то, что ты хочешь
+  };
+
+  # Early KMS: грузим NVIDIA в initrd, чтобы Plymouth сразу работал
+  # в нативном разрешении (без растягивания и мыла)
+  boot.initrd.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
+  boot.extraModulePackages = [ config.boot.kernelPackages.nvidia_x11 ];
+
+  # Silent boot — меньше мусора и миганий на экране
+  boot.consoleLogLevel = 3;
+  boot.kernelParams = [
+    "quiet"
+    "rd.udev.log_level=3"
+    "rd.systemd.show_status=auto"
+  ];
+
+  # Greetd
+  console = {
+    font = "ter-u16n";          # имя, а не store-путь — резолвится само
+    packages = [ pkgs.terminus_font ];
+    earlySetup = true;
+    keyMap = "us";
+  };
+
+  services.greetd = {
+    enable = true;
+    settings.default_session = {
+      user = "greeter";
+      command = ''
+        ${pkgs.tuigreet}/bin/tuigreet \
+          --time --remember --remember-session --asterisks \
+          --greeting "snowflake" \
+          --theme "border=green;text=white;prompt=green;time=green;action=green;button=green;container=black;input=white" \
+          --cmd mango
+      '';
+    };
+  };
+    systemd.services.greetd = {
+    after = [ "plymouth-quit.service" ];
+    wants = [ "plymouth-quit.service" ];
+  };
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."snowflake" = {
     shell = pkgs.fish;
@@ -74,6 +118,7 @@
 	package= config.boot.kernelPackages.nvidiaPackages.legacy_580;
 	};
 # List packages installed in system profile.
+  programs.steam.enable = true;
   programs.fish.enable = true;
   programs.localsend.enable = true;
 # You can use https://search.nixos.org/ to find more packages (and options).
