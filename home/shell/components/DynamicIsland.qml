@@ -32,8 +32,8 @@ PanelWindow {
   readonly property bool emptyDesktop: activeClients === 0
   readonly property bool inBig: pointerActive
   readonly property bool inSmall: pointerActive && pointerY < 12 && Math.abs(pointerX - width / 2) < 160
-  readonly property bool shown: mode !== "auto"
-  || (!fullscreen && (emptyDesktop || lingering || mediaPeek || pinned))
+  readonly property bool shown: !fullscreen && (mode !== "auto"
+  || (emptyDesktop || lingering || mediaPeek || pinned))
   readonly property bool expanded: shown && (inBig || pinned || mediaPeek || winHeld)
   readonly property bool tucked: mode === "auto" && !shown
   readonly property bool hasMedia: activePlayer !== null && (activePlayer.trackTitle || "").length > 0
@@ -125,9 +125,9 @@ PanelWindow {
 
   IpcHandler {
     target: "island"
-    function expand() { root.pinned = true }
+    function expand() { if (!root.fullscreen) root.pinned = true }
     function collapse() { root.pinned = false; root.mediaPeek = false; root.lingering = false }
-    function toggle() { root.pinned = !root.pinned }
+    function toggle() { if (!root.fullscreen) root.pinned = !root.pinned }
     function dock() { root.mode = "dock" }
     function float() { root.mode = "float" }
     function autoHide() { root.mode = "auto" }
@@ -161,7 +161,7 @@ PanelWindow {
   mask: Region {
     x: root.shown ? 2 : (root.width / 2 - 160)
     y: 0
-    width: (root.mode === "auto" && root.fullscreen) ? 0 : (root.shown ? 1076 : 320)
+    width: root.fullscreen ? 0 : (root.shown ? 1076 : 320)
     height: root.shown ? 80 : 12
   }
 
@@ -172,6 +172,7 @@ PanelWindow {
     width: 1076
     height: 80
     z: 100
+    visible: !root.fullscreen
 
     HoverHandler {
       id: zoneHover
@@ -212,6 +213,7 @@ PanelWindow {
     border.width: root.expanded ? 1 : 0
     border.color: "#1c1c1e"
     clip: true
+    visible: !root.fullscreen
 
     Behavior on width  { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
     Behavior on height { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }

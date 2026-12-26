@@ -101,7 +101,7 @@
 
         # ── Система ──
         "SUPER+SHIFT,l,spawn,swaylock"
-        "SUPER+SHIFT,p,spawn,wlogout -p layer-shell"
+        "SUPER+SHIFT,p,spawn,$HOME/.config/mango/scripts/powermenu,sh"
         "SUPER+ALT,l,spawn,$HOME/.config/mango/scripts/suspend.sh"
       ];
     };
