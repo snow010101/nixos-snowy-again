@@ -40,4 +40,5 @@ ShellRoot {
   Background {}
   DynamicIsland { theme: root.theme }
   EmojiPicker { theme: root.theme }
+  Clipboard { theme: root.theme }
 }

@@ -120,6 +120,7 @@
 # List packages installed in system profile.
   programs.steam.enable = true;
   programs.fish.enable = true;
+  programs.dconf.enable = true;
   programs.localsend.enable = true;
 # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
@@ -143,7 +144,10 @@
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
+  services.openssh = {
+	enable = true;
+	openFirewall = true;
+  };
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];

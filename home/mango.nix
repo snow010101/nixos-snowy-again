@@ -23,6 +23,7 @@
       bind = [
         #модзи фодзи
         "SUPER,period,spawn,qs ipc call emoji toggle"
+        "SUPER,v,spawn,qs ipc call clip toggle"
         # ── Основные и приложения ──
         "SUPER,r,reload_config"
         "SUPER,t,spawn,kitty"
@@ -30,7 +31,7 @@
         "SUPER,space,spawn,fuzzel"
         "SUPER,b,spawn,helium-browser"
         "SUPER,Tab,toggleworkspaceoverview,all"
-        "SUPER,e,spawn,kitty -e yazi"
+        "SUPER,e,spawn,nautilus"
         "SUPER,q,killclient"
         "SUPER+SHIFT,e,quit"
         "Alt,space,spawn,rofi -show drun"
