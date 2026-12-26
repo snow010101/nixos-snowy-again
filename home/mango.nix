@@ -7,7 +7,6 @@
 
     autostart_sh = ''
       quickshell &
-      kitty &
       awww-daemon &
     '';
 
@@ -19,6 +18,8 @@
       xkb_rules_options = "grp:win_space_toggle";
       source_optional = "~/.config/mango/colors.conf";
       bind = [
+        #модзи фодзи
+        "SUPER,period,spawn,qs ipc call emoji toggle"
         # ── Основные и приложения ──
         "SUPER,r,reload_config"
         "SUPER,t,spawn,kitty"

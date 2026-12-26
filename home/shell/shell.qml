@@ -1,3 +1,4 @@
+// shell.qml
 import Quickshell
 import QtQuick
 import QtQuick.Layouts
@@ -18,15 +19,14 @@ ShellRoot {
     path: Quickshell.env("HOME") + "/.cache/quickshell/theme.json"
     preload: true
     watchChanges: true
-
     onFileChanged: reload()
     onTextChanged: {
       const raw = themeFile.text()
       if (!raw || raw.trim().length === 0) return
-      try {
-        const parsed = JSON.parse(raw)
-        if (parsed && typeof parsed === "object") root.theme = parsed
-      } catch (e) {}
+        try {
+          const parsed = JSON.parse(raw)
+          if (parsed && typeof parsed === "object") root.theme = parsed
+        } catch (e) {}
     }
   }
 
@@ -39,4 +39,5 @@ ShellRoot {
 
   Background {}
   DynamicIsland { theme: root.theme }
+  EmojiPicker { theme: root.theme }
 }

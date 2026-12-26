@@ -15,6 +15,7 @@
   dconf.enable = false;
 
   programs.home-manager.enable = true;
+  programs.mpv.enable = true;
   programs.obs-studio = {
     enable = true;
     # Если нужна поддержка NVIDIA NVENC, раскомментируйте строку ниже:
@@ -35,7 +36,8 @@
     imagemagick
     awww
     jq
-
+    #  Просмотр красивого 😍
+    loupe
     # Музыка
     kew
     # Терминал и лаунчеры
@@ -48,12 +50,15 @@
     grim
     slurp
     wl-clipboard
+    wtype
     # шрИФТЫ
     nerd-fonts.jetbrains-mono
+    inter
+    noto-fonts-color-emoji
     #obs
     #obs-nvenc
     # Система и медиа
-    #swaylock самый отвратительный локер меня вырывает от его вида
+    #swaylock самый отвратительный локер меня вырывает от его вида потом hyprlochek сделаю
     wlogout
     brightnessctl
     playerctl
